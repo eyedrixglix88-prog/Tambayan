@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>Tambayan — Your Community</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">T</span> TAMBAYAN</a><span id="who" class="muted">Your community, your space.</span><button id="logout" class="ghost hidden">Log out</button></header>
+<main>
+<section id="welcome" class="panel hero">
+  <p class="eyebrow">A PLACE TO BELONG</p><h1>Your people.<br><em>Your Tambayan.</em></h1>
+  <p class="muted">Share moments, meet friends, and keep the conversation going.</p>
+  <div class="auth-grid">
+    <form id="loginForm" class="card"><h2>Welcome back</h2><label>Email<input type="email" id="loginEmail" required autocomplete="email"></label><label>Password<input type="password" id="loginPass" required autocomplete="current-password"></label><button class="primary">Log in</button></form>
+    <form id="signupForm" class="card"><h2>Join Tambayan</h2><label>Display name<input id="signupName" maxlength="40" required></label><label>Email<input type="email" id="signupEmail" required autocomplete="email"></label><label>Password<input type="password" id="signupPass" minlength="8" required autocomplete="new-password"></label><button class="primary">Create free account</button><small class="muted">Use at least 8 characters. Email confirmation may be required.</small></form>
+  </div>
+</section>
+<section id="app" class="hidden">
+  <div class="welcome-line"><div><p class="eyebrow">THE COMMUNITY</p><h1>What's happening?</h1></div><span class="pill">✦ BLACK & GOLD</span></div>
+  <div class="layout">
+    <aside class="side card"><div class="avatar" id="myAvatar">T</div><h3 id="myName">Member</h3><p class="muted" id="myEmail"></p><nav><a href="#feed">▣ &nbsp; Feed</a><a href="#chat">✉ &nbsp; Community chat</a><a href="#files">⇧ &nbsp; Shared files</a><a href="#admin" id="adminLink" class="hidden">⚙ &nbsp; Admin panel</a></nav><p class="tiny muted">Be kind. Keep Tambayan safe.</p></aside>
+    <div class="content">
+      <section id="feed" class="card"><div class="section-head"><h2>Community feed</h2><span class="pill">LATEST</span></div>
+        <form id="postForm"><textarea id="postText" maxlength="2000" placeholder="Share something with the community…" required></textarea><div class="compose-row"><label class="file-label">＋ Add photo/file<input id="postFile" type="file" accept="image/*,.pdf,.txt,.zip" hidden></label><span id="fileName" class="tiny muted"></span><button class="primary">Post</button></div></form><div id="posts" class="stack"><p class="muted">Loading posts…</p></div>
+      </section>
+      <section id="chat" class="card"><div class="section-head"><h2>Community chat</h2><span class="pill">LIVE</span></div><div id="messages" class="chat-box"><p class="muted">Loading chat…</p></div><form id="chatForm" class="chat-compose"><input id="chatText" maxlength="1000" placeholder="Write a message…" required><button class="primary">Send</button></form></section>
+      <section id="files" class="card"><div class="section-head"><h2>Shared files</h2><span class="pill">COMMUNITY</span></div><p class="muted tiny">Files attached to posts appear in the feed. Upload only content you have permission to share.</p><div id="fileList"></div></section>
+      <section id="admin" class="card hidden"><div class="section-head"><h2>Admin panel</h2><span class="pill">ADMIN</span></div><p class="muted">Admin tools are available only to accounts whose role is set to admin in the database by the project owner.</p><div id="adminUsers"></div></section>
+    </div>
+  </div>
+</section>
+<div id="notice" role="status" aria-live="polite"></div>
+</main>
+<footer>© <span id="year"></span> Tambayan · Made for the community</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>
